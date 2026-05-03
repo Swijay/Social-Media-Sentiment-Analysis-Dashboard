@@ -1,55 +1,7 @@
-# ── Python ────────────────────
-__pycache__/
-*.py[cod]
-*.pyo
-*.pyd
-.Python
-*.egg
-*.egg-info/
-dist/
-build/
-eggs/
-parts/
-var/
-sdist/
-develop-eggs/
-.installed.cfg
-lib/
-lib64/
-
-# ── Virtual environments ──────
 venv/
-env/
-.venv/
-ENV/
+__pycache__/
+*.pyc
 .env
-
-# ── Models (large binaries) ───
-# Comment out if you want to commit model files
-# models/*.pkl
-
-# ── Jupyter ───────────────────
-.ipynb_checkpoints
-*.ipynb
-
-# ── IDE ───────────────────────
-.vscode/
-.idea/
-*.swp
-*.swo
-*~
-
-# ── OS ────────────────────────
 .DS_Store
-Thumbs.db
-desktop.ini
-
-# ── Logs ─────────────────────
+.ipynb_checkpoints/
 *.log
-logs/
-
-# ── Outputs (keep structure) ──
-outputs/*.png
-
-# ── Data (optional) ──────────
-# data/*.csv
