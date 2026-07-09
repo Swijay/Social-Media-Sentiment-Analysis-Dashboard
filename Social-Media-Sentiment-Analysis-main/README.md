@@ -121,6 +121,24 @@ The Streamlit app provides:
 - Ensure `data/social_media_posts.csv` is available before training or launching the dashboard.
 - The dashboard reads the dataset from `data/social_media_posts.csv`.
 - If the model is missing, run `python src/train_model.py` first.
+- The CSV batch predictor skips blank text rows and warns when the selected
+  column has no usable text.
+
+## Optional TweetClaw or Xquik Import
+
+Convert a reviewed TweetClaw or Xquik export into the training dataset shape:
+
+```bash
+python scripts/tweetclaw_to_social_media_posts.py examples/tweetclaw-export.json
+python src/train_model.py
+streamlit run streamlit_app.py
+```
+
+The converter accepts JSON, JSONL, or CSV exports, maps common text and
+sentiment fields into `post_id,platform,brand,text,sentiment,likes,shares,date`,
+dedupes by post id or text, and skips rows without text. Use
+`--default-sentiment Neutral` only for unlabeled exports that you want to review
+inside this project.
 
 ## � Future Solution Ideas
 

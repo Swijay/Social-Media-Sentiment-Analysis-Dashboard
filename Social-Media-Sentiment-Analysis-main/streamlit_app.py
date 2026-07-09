@@ -24,7 +24,9 @@ st.set_page_config(
 # -----------------------------------------
 # LOAD DATASET
 # -----------------------------------------
-DATA_PATH = os.path.join(ROOT, "data", "social_media_posts.csv")
+DEFAULT_DATA_PATH = os.path.join(ROOT, "data", "social_media_posts.csv")
+TWEETCLAW_DATA_PATH = os.path.join(ROOT, "data", "tweetclaw_social_media_posts.csv")
+DATA_PATH = TWEETCLAW_DATA_PATH if os.path.exists(TWEETCLAW_DATA_PATH) else DEFAULT_DATA_PATH
 
 @st.cache_data
 def load_data():
@@ -59,7 +61,7 @@ if page == "Dashboard":
     st.header("📈 Sentiment Analytics Overview")
 
     if df is None:
-        st.error("Dataset not found. Please check data/social_media_posts.csv")
+        st.error("Dataset not found. Please check data/social_media_posts.csv or run the TweetClaw import command.")
     else:
         total_posts = len(df)
         positive = int((df["sentiment"] == "Positive").sum())
@@ -199,10 +201,17 @@ elif page == "CSV Batch Prediction":
         text_column = st.selectbox("Select text column", upload_df.columns)
 
         if st.button("Predict Sentiments"):
-            texts = upload_df[text_column].astype(str).tolist()
+            final_df = upload_df.copy()
+            final_df[text_column] = final_df[text_column].fillna("").astype(str).str.strip()
+            final_df = final_df[final_df[text_column] != ""].copy()
+
+            if final_df.empty:
+                st.warning("No non-empty text rows found in the selected column.")
+                st.stop()
+
+            texts = final_df[text_column].tolist()
             result_df = predict_batch(texts)
 
-            final_df = upload_df.copy()
             final_df["Predicted Sentiment"] = result_df["sentiment"]
             final_df["Confidence"] = result_df["confidence"]
 
