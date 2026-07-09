@@ -32,7 +32,9 @@ warnings.filterwarnings("ignore")
 
 # -- path helpers --------------------------------------------------------------
 ROOT    = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA    = os.path.join(ROOT, "data",    "social_media_posts.csv")
+DEFAULT_DATA = os.path.join(ROOT, "data", "social_media_posts.csv")
+TWEETCLAW_DATA = os.path.join(ROOT, "data", "tweetclaw_social_media_posts.csv")
+DATA = TWEETCLAW_DATA if os.path.exists(TWEETCLAW_DATA) else DEFAULT_DATA
 MODELS  = os.path.join(ROOT, "models")
 OUTPUTS = os.path.join(ROOT, "outputs")
 os.makedirs(MODELS,  exist_ok=True)
